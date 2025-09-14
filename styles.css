@@ -1,0 +1,879 @@
+:root {
+	--bg: #ffffff;
+	--panel: #f8faff;
+	--panel-2: #e4f0ff;
+	--text: #0b1020;
+	--muted: #5a6b8c;
+	--primary: #4f7cff;
+	--primary-600: #3d66e6;
+	--danger: #ff5c7a;
+	--success: #37d39a;
+	--warning: #ffcd4d;
+	--border: #d0d8e8;
+}
+
+* { box-sizing: border-box; transition: all 0.3s ease; }
+
+html, body {
+	margin: 0;
+	padding: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+	line-height: 1.5;
+	scroll-behavior: smooth;
+}
+
+.container {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 24px;
+}
+
+.site-header {
+	position: sticky;
+	top: 0;
+	background: rgba(255,255,255,0.95);
+	border-bottom: 1px solid var(--border);
+	z-index: 10;
+	animation: fadeInDown 0.8s ease forwards;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon {
+	width: 36px;
+	height: 36px;
+	filter: none;
+	transition: transform 0.3s ease;
+}
+.brand-icon:hover {
+	transform: rotate(10deg);
+}
+.brand h1 { font-size: 20px; margin: 0; font-weight: 600; }
+.nav { display: flex; gap: 16px; }
+.nav-link {
+	color: var(--muted);
+	text-decoration: none;
+	font-weight: 500;
+	position: relative;
+}
+.nav-link::after {
+	content: "";
+	position: absolute;
+	width: 0%;
+	height: 2px;
+	background: var(--primary);
+	bottom: -4px;
+	left: 0;
+	transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+	width: 100%;
+}
+.nav-link:hover {
+	color: var(--primary);
+}
+
+.section {
+	padding: 44px 0;
+	animation: fadeInUp 0.8s ease forwards;
+}
+.section.alt {
+	background: linear-gradient(180deg, var(--panel-2), var(--bg));
+	border-top: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
+}
+
+.grid { display: grid; gap: 24px; }
+.two-col { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.bullets { padding-left: 18px; }
+.bullets li {
+	margin: 8px 0;
+	color: var(--muted);
+	opacity: 0;
+	animation: fadeIn 1s forwards;
+}
+.bullets li:nth-child(1) { animation-delay: 0.2s; }
+.bullets li:nth-child(2) { animation-delay: 0.4s; }
+.bullets li:nth-child(3) { animation-delay: 0.6s; }
+.bullets li:nth-child(4) { animation-delay: 0.8s; }
+
+.cta-row { margin-top: 16px; display: flex; gap: 12px; }
+.btn {
+	appearance: none;
+	border: 1px solid var(--border);
+	background: var(--panel);
+	color: var(--text);
+	padding: 10px 14px;
+	border-radius: 10px;
+	cursor: pointer;
+	font-weight: 600;
+	position: relative;
+	overflow: hidden;
+}
+.btn::after {
+	content: "";
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: -100%;
+	background: rgba(79,124,255,0.2);
+	transition: all 0.3s ease;
+}
+.btn:hover::after {
+	left: 0;
+}
+.btn:hover {
+	border-color: var(--primary);
+	color: var(--primary);
+}
+.btn.primary {
+	background: linear-gradient(180deg, var(--primary), var(--primary-600));
+	border: none;
+	color: white;
+}
+.btn.primary:hover {
+	filter: brightness(1.1);
+}
+
+.card {
+	background: linear-gradient(180deg, var(--panel), var(--panel-2));
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	padding: 16px;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card.highlight {
+	border-color: color-mix(in oklab, var(--border), var(--primary) 25%);
+}
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stats div {
+	background: rgba(79,124,255,0.05);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 12px;
+	text-align: center;
+	transition: background 0.3s ease;
+}
+.stats div:hover {
+	background: rgba(79,124,255,0.1);
+}
+.stats span { font-size: 22px; font-weight: 700; display: block; }
+.stats small { color: var(--muted); }
+
+label span {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--muted);
+	font-weight: 600;
+}
+input[type="file"], textarea {
+	width: 100%;
+	border-radius: 10px;
+	padding: 12px;
+	font-size: 14px;
+	border: 1px solid var(--border);
+	background: var(--panel);
+	color: var(--text);
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+input[type="file"]:hover, textarea:hover {
+	border-color: var(--primary);
+	box-shadow: 0 0 5px var(--primary);
+}
+input[type="file"]:focus, textarea:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 8px var(--primary);
+}
+
+.file-input {
+	display: block;
+}
+.file-input input {
+	padding: 16px;
+	background: var(--panel);
+	border: 1px dashed var(--border);
+	color: var(--muted);
+	border-radius: 10px;
+	cursor: pointer;
+}
+.file-input input:hover {
+	border-color: var(--primary);
+}
+
+textarea {
+	resize: vertical;
+}
+
+.row {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin-top: 12px;
+}
+.or {
+	margin: 12px 0;
+	text-align: center;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.hint {
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.subtle {
+	color: var(--muted);
+}
+
+.results .placeholder {
+	color: var(--muted);
+	text-align: center;
+	padding: 20px;
+}
+
+.results .status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	margin-bottom: 12px;
+}
+
+.status.ok { color: var(--success); }
+.status.bad { color: var(--danger); }
+
+.kv {
+	display: grid;
+	grid-template-columns: 160px 1fr;
+	gap: 8px 12px;
+	margin-top: 12px;
+}
+.kv div {
+	padding: 6px 0;
+	border-bottom: 1px dashed var(--border);
+}
+.kv .k {
+	color: var(--muted);
+}
+
+.table-wrap {
+	overflow: auto;
+}
+
+table {
+	border-collapse: collapse;
+	width: 100%;
+}
+th, td {
+	border-bottom: 1px solid var(--border);
+	padding: 10px 8px;
+	text-align: left;
+}
+th {
+	color: var(--muted);
+	font-weight: 600;
+}
+tbody tr:hover {
+	background: rgba(79,124,255,0.1);
+}
+
+.alerts {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	gap: 10px;
+}
+.alerts li {
+	border: 1px solid var(--border);
+	border-left: 4px solid var(--warning);
+	background: rgba(255,205,77,0.1);
+	padding: 10px;
+	border-radius: 8px;
+	color: #0b1020;
+	animation: fadeIn 0.4s ease forwards;
+}
+
+.site-footer {
+	border-top: 1px solid var(--border);
+	margin-top: 32px;
+	background: linear-gradient(180deg, var(--panel-2), var(--bg));
+	padding: 48px 0 24px;
+}
+.footer-content {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 32px;
+	margin-bottom: 32px;
+}
+.footer-section {
+	transition: transform 0.3s ease;
+}
+.footer-section:hover {
+	transform: translateY(-4px);
+}
+.footer-section h3 {
+	color: var(--text);
+	font-size: 18px;
+	font-weight: 600;
+	margin: 0 0 12px 0;
+}
+.footer-section h4 {
+	color: var(--text);
+	font-size: 16px;
+	font-weight: 600;
+	margin: 0 0 16px 0;
+}
+.footer-section p {
+	color: var(--muted);
+	margin: 0 0 16px 0;
+	line-height: 1.6;
+}
+.footer-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+	gap: 16px;
+	margin-top: 20px;
+}
+.stat-item {
+	text-align: center;
+	padding: 16px 12px;
+	background: rgba(79,124,255,0.05);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+.stat-number {
+	display: block;
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--primary);
+	margin-bottom: 4px;
+}
+.stat-label {
+	font-size: 12px;
+	color: var(--muted);
+	font-weight: 500;
+}
+.footer-links {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.footer-links li {
+	margin-bottom: 8px;
+}
+.footer-links a {
+	color: var(--muted);
+	text-decoration: none;
+	font-size: 14px;
+	transition: color 0.2s ease;
+}
+.footer-links a:hover {
+	color: var(--primary);
+}
+.contact-info p {
+	margin-bottom: 8px;
+	font-size: 14px;
+}
+.contact-info strong {
+	color: var(--text);
+}
+.social-links {
+	display: flex;
+	gap: 12px;
+	margin-top: 16px;
+}
+.social-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	text-decoration: none;
+	font-size: 16px;
+	transition: all 0.3s ease;
+}
+.social-link:hover {
+	background: var(--primary);
+	border-color: var(--primary);
+	transform: translateY(-2px);
+}
+.footer-bottom {
+	border-top: 1px solid var(--border);
+	padding-top: 24px;
+}
+.footer-bottom-content {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+.footer-bottom-content p {
+	color: var(--muted);
+	margin: 0;
+	font-size: 14px;
+}
+.footer-bottom-links {
+	display: flex;
+	gap: 20px;
+}
+.footer-bottom-links a {
+	color: var(--muted);
+	text-decoration: none;
+	font-size: 14px;
+	transition: color 0.2s ease;
+}
+.footer-bottom-links a:hover {
+	color: var(--primary);
+}
+.footer-disclaimer {
+	text-align: center;
+	padding-top: 16px;
+	border-top: 1px dashed var(--border);
+}
+.footer-disclaimer p {
+	color: var(--muted);
+	margin: 0;
+	font-size: 12px;
+	opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+	.footer-content {
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+	.footer-stats {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 12px;
+	}
+	.footer-bottom-content {
+		flex-direction: column;
+		text-align: center;
+	}
+	.footer-bottom-links {
+		justify-content: center;
+	}
+}
+
+/* Animations */
+@keyframes fadeIn {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+	from { opacity: 0; transform: translateY(20px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+	from { opacity: 0; transform: translateY(-20px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+
+.modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 1000;
+}
+
+.modal-content {
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 24px;
+	width: 300px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.modal.hidden {
+	display: none;
+}
+
+.modal h2 {
+	font-size: 20px;
+	margin-bottom: 16px;
+}
+
+.modal label {
+	display: block;
+	margin-bottom: 12px;
+}
+
+.modal label span {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--muted);
+	font-weight: 500;
+}
+
+.modal input {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--panel);
+	color: var(--text);
+	font-size: 14px;
+}
+
+.modal input:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 6px var(--primary);
+	outline: none;
+}
+
+.modal .btn {
+	width: 100%;
+	padding: 10px;
+	margin-top: 12px;
+}
+
+.or {
+	text-align: center;
+	margin: 16px 0;
+	position: relative;
+}
+
+.or::before,
+.or::after {
+	content: '';
+	position: absolute;
+	width: 40%;
+	height: 1px;
+	background: var(--border);
+	top: 50%;
+}
+
+.or::before {
+	left: 0;
+}
+
+.or::after {
+	right: 0;
+}
+
+.subtle {
+	font-size: 13px;
+	color: var(--muted);
+	text-align: center;
+	margin-top: 12px;
+}
+
+.subtle a {
+	color: var(--primary);
+	text-decoration: none;
+}
+.login-wrapper{
+	width: 100%;
+}
+
+.subtle a:hover {
+	text-decoration: underline;
+}
+
+/* === Your original 600+ lines of CSS remain here unchanged === */
+/* (Everything: sections, animations, cards, footer, charts, utilities, etc.) */
+
+
+/* === New Login/Signup Enhancements (added at bottom) === */
+
+.modal {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 100;
+}
+
+.modal.hidden {
+	display: none;
+}
+
+.modal-content {
+	background: var(--panel);
+	padding: 2rem;
+	border-radius: 1rem;
+	width: 100%;
+	max-width: 400px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+	animation: fadeIn 0.3s ease;
+}
+
+.modal-content h2 {
+	margin-bottom: 1.5rem;
+	text-align: center;
+}
+
+.modal label {
+	margin-bottom: 1rem;
+}
+
+.modal input {
+	margin-top: 0.25rem;
+}
+
+.modal .btn {
+	width: 100%;
+	margin-top: 0.5rem;
+}
+
+.modal .or {
+	text-align: center;
+	margin: 1rem 0;
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+
+.modal p.subtle {
+	margin-top: 1rem;
+	text-align: center;
+	font-size: 0.9rem;
+}
+
+/* Dropdown select styling (for role selection if enabled) */
+.modal select {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--panel);
+	color: var(--text);
+	font-size: 14px;
+	appearance: none;
+	background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+		linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+	background-position: calc(100% - 16px) calc(1em + 2px),
+		calc(100% - 12px) calc(1em + 2px);
+	background-size: 5px 5px, 5px 5px;
+	background-repeat: no-repeat;
+}
+
+.modal select:hover {
+	border-color: var(--primary);
+}
+
+.modal select:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 6px var(--primary);
+	outline: none;
+}
+
+.modal select option {
+	padding: 6px;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+	from { opacity: 0; transform: scale(0.95); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+/* === Extra Login/Signup Tweaks === */
+
+/* Add spacing between stacked form fields */
+.modal label + label {
+  margin-top: 1rem;
+}
+
+/* Password input subtle styling */
+.modal input[type="password"] {
+  letter-spacing: 0.1em; /* optional: gives "••••" a slightly spaced look */
+}
+
+/* Prevent background scrolling when modal is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Ensure modal fully covers the screen */
+/* Ensure modal fully covers the screen */
+.modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4, #9333ea, #14b8a6);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+
+/* Hide main content when modal is open */
+body.modal-open header,
+body.modal-open main,
+body.modal-open footer {
+  display: none;
+}
+
+/* === Profile Dropdown === */
+.profile {
+	position: relative;
+}
+.profile-icon {
+	background: none;
+	border: none;
+	cursor: pointer;
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.profile-icon img {
+	width: 50px;
+	height: 32px;
+	border-radius: 50%;
+}
+.profile-menu {
+	position: absolute;
+	top: 44px;
+	right: 0;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+	padding: 12px;
+	width: 200px;
+	z-index: 100;
+}
+.profile-menu.hidden {
+	display: none;
+}
+.profile-menu p {
+	margin: 0 0 10px;
+	font-size: 14px;
+	color: var(--text);
+}
+.profile-menu .btn {
+	width: 100%;
+	padding: 8px;
+	font-size: 14px;
+}
+
+/* Login Modal Wrapper with Logos */
+.login-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Side Logos */
+.login-side {
+  flex: 0 0 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-side img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  display: flex;
+  justify-content: space-between;
+  left : 20px;
+  
+}
+
+/* Login Card Styling */
+.login-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  width: 360px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Gradient background for login screen */
+body.modal-open {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  /* Or use a background photo: */
+  /* background: url("campus.jpg") no-repeat center center/cover; */
+}
+/* ===== Marquee Scrolling Banner ===== */
+.marquee {
+  position: fixed;   /* stick at the very top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  padding: 10px 0;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4, #9333ea, #14b8a6);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+  z-index: 2000;  /* ensure it sits above everything */
+  text-align: center;
+}
+
+.marquee p {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  animation: scrollLeft 15s linear infinite;
+  padding-left: 100%; /* start off-screen */
+}
+
+
+@keyframes scrollLeft {
+  from { transform: translateX(0%); }
+  to   { transform: translateX(-100%); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* Login Card Logo Styling */
+.login-card-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.login-card-logo img {
+  max-width: 150px;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+}
+.modal.hidden {
+  display: none !important;
+}

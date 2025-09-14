@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title>Jharkhand Certificate Authenticity Platform</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+	<link rel="stylesheet" href="styles.css"/>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js" defer></script>
+	<script src="app.js" defer></script>
+</head>
+<body class="modal-open">
+
+<!-- 🔹 Login Modal -->
+<div id="login-modal" class="modal">
+	<div class="marquee">
+	  <p>🚀 Authenticity Validator for Academia – Secure • Trusted • Blockchain Ready • OCR Powered • AI Verified 🚀</p>
+	</div>
+
+	<div class="login-wrapper">
+		<div class="login-card modal-content animate-card">
+			<!-- India Logo inside login card -->
+			<div class="login-card-logo">
+				<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Government_of_India_logo.svg/2560px-Government_of_India_logo.svg.png" 
+					 alt="Government of India Logo">
+			</div>
+			<h2>Login to Your Account</h2>
+			<form id="login-form">
+				<label>
+					<span>Email</span>
+					<input type="email" id="login-email" placeholder="you@example.com" required>
+				</label>
+				<label>
+					<span>Password</span>
+					<input type="password" id="login-password" placeholder="Enter your password" required>
+				</label>
+				<button type="submit" class="btn primary">Login</button>
+				<div class="or">or</div>
+				<button type="button" id="login-google" class="btn">Login with Gmail</button>
+				<p class="subtle">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- 🔹 Signup Modal -->
+<div id="signup-modal" class="modal hidden">
+	<div class="modal-content animate-card">
+		<h2>Create a New Account</h2>
+		<form id="signup-form">
+			<label>
+				<span>Email</span>
+				<input type="email" id="signup-email" placeholder="you@gmail.com" required>
+			</label>
+			<label>
+				<span>Password</span>
+				<input type="password" id="signup-password" placeholder="Enter a password" required>
+			</label>
+			<button type="submit" class="btn primary">Sign Up</button>
+			<div class="or">or</div>
+			<button type="button" id="signup-google" class="btn">Sign up with Gmail</button>
+			<p class="subtle">Already have an account? <a href="#" id="show-login">Login</a></p>
+		</form>
+	</div>
+</div>
+
+<!-- 🔹 Site Header -->
+<header class="site-header animate-header">
+	<div class="container header-inner">
+		<div class="brand animate-logo-container">
+			<img src="https://www.pngmart.com/files/17/Verification-Logo-Transparent-Background.png" alt="Shield" class="brand-icon"/>
+			<h1 class="animate-text">Certificate Authenticity Validator</h1>
+		</div>
+		<nav class="nav animate-nav">
+			<a href="#home" data-nav class="nav-link">Home</a>
+			<a href="#verify" data-nav class="nav-link">Verify Certificate</a>
+			<a href="#institution" data-nav class="nav-link">Institution Upload</a>
+			<a href="#admin" data-nav class="nav-link">Admin Dashboard</a>
+		</nav>
+
+		<!-- Profile Icon -->
+		<div class="profile">
+			<button id="profile-btn" class="profile-icon" title="Profile">
+				<img src="https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png" alt="Profile" />
+			</button>
+			<div id="profile-menu" class="profile-menu hidden">
+				<p><strong>Email:</strong> <span id="profile-email">-</span></p>
+				<button id="logout-btn" class="btn">Logout</button>
+			</div>
+		</div>
+	</div>
+</header>
+
+<!-- 🔹 Main Content -->
+<main>
+	<section id="home" class="section animate-section">
+		<div class="container grid two-col">
+			<div>
+				<h2 class="animate-text">Detect and deter fake degrees statewide</h2>
+				<p class="animate-text">A secure platform for verifying academic credentials across Jharkhand. Upload certificates to validate against trusted registries, OCR-extracted data, and cryptographic proofs.</p>
+				<ul class="bullets animate-list">
+					<li>OCR + AI extract key fields and detect tampering</li>
+					<li>Registry match against institution records</li>
+					<li>Blockchain-ready for signed, watermark-backed certificates</li>
+					<li>Privacy-first access control and audit trails</li>
+				</ul>
+				<div class="cta-row">
+					<a class="btn primary animate-btn" href="#verify">Verify a certificate</a>
+					<a class="btn animate-btn" href="#institution">Institution onboarding</a>
+				</div>
+			</div>
+			<div>
+				<div class="card highlight animate-card">
+					<h3>Quick Stats (Demo)</h3>
+					<div class="stats">
+						<div><span id="stat-total">0</span><small>Total verifications</small></div>
+						<div><span id="stat-valid">0</span><small>Valid</small></div>
+						<div><span id="stat-flagged">0</span><small>Flagged</small></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="verify" class="section alt animate-section">
+		<div class="container">
+			<h2 class="animate-text">Verify Certificate</h2>
+			<p class="subtle animate-text">Upload or paste certificate details. The platform extracts key data and validates authenticity.</p>
+			<div class="grid two-col">
+				<div class="card animate-card">
+					<h3>Upload document</h3>
+					<form id="verify-form">
+						<label class="file-input animate-input">
+							<input id="file-input" type="file" accept="image/*,.pdf" />
+						</label>
+						<div class="or">or</div>
+						<label class="animate-input">
+							<span>Paste certificate text</span>
+							<textarea id="pasted-text" rows="6" placeholder="Name: ...&#10;Roll: ...&#10;Certificate ID: ...&#10;Marks: ..."></textarea>
+						</label>
+						<div class="row">
+							<button class="btn primary animate-btn" type="submit">Run authenticity check</button>
+							<button class="btn animate-btn" type="button" id="btn-clear">Clear</button>
+						</div>
+						<p id="verify-hint" class="hint animate-text">Supports images for OCR in demo. PDFs treated as text-only.</p>
+					</form>
+				</div>
+				<div class="card animate-card">
+					<h3>Results</h3>
+					<div id="results" class="results animate-results">
+						<div class="placeholder">No results yet. Upload a document to begin.</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="institution" class="section animate-section">
+		<div class="container">
+			<h2 class="animate-text">Institution Integration</h2>
+			<p class="subtle animate-text">Upload verified certificate records for matching and auditing. Supports CSV and JSON formats.</p>
+			<div class="grid two-col">
+				<div class="card animate-card">
+					<h3>Bulk record upload</h3>
+					<form id="upload-registry-form">
+						<label class="file-input animate-input">
+							<input id="registry-input" type="file" accept=".csv,.json" />
+						</label>
+						<div class="row">
+							<button class="btn animate-btn" type="submit">Load into registry (demo)</button>
+						</div>
+						<p class="hint animate-text">Expected fields: name, rollNumber, certificateId, course, year, institution, totalMarks</p>
+					</form>
+				</div>
+				<div class="card animate-card">
+					<h3>Registry Preview</h3>
+					<div id="registry-preview" class="table-wrap animate-results"></div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="admin" class="section alt animate-section">
+		<div class="container">
+			<h2 class="animate-text">Admin Dashboard (Demo)</h2>
+			<p class="subtle animate-text">Track verifications, flagged trends, and alerts in real-time.</p>
+			<div class="grid two-col">
+				<div class="card animate-card">
+					<h3>Verification Trends</h3>
+					<canvas id="verificationsChart" height="160" class="animate-results"></canvas>
+				</div>
+				<div class="card animate-card">
+					<h3>Recent Alerts</h3>
+					<ul id="alerts" class="alerts animate-list"></ul>
+				</div>
+			</div>
+		</div>
+	</section>
+</main>
+
+<!-- 🔹 Footer -->
+<footer class="site-footer animate-footer">
+	<div class="container">
+		<div class="footer-content">
+			<div class="footer-section animate-card">
+				<h3>Jharkhand Certificate Authenticity Platform</h3>
+				<p>Securing academic credentials across Jharkhand through advanced verification technology and blockchain integration.</p>
+				<div class="footer-stats">
+					<div class="stat-item">
+						<span class="stat-number">2,000+</span>
+						<span class="stat-label">Certificates Verified</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">50+</span>
+						<span class="stat-label">Institutions</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">99.8%</span>
+						<span class="stat-label">Accuracy Rate</span>
+					</div>
+				</div>
+			</div>
+			<div class="footer-section animate-card">
+				<h4>Quick Links</h4>
+				<ul class="footer-links">
+					<li><a href="#verify">Verify Certificate</a></li>
+					<li><a href="#institution">Institution Upload</a></li>
+					<li><a href="#admin">Admin Dashboard</a></li>
+					<li><a href="#help">Help & Support</a></li>
+				</ul>
+			</div>
+			<div class="footer-section animate-card">
+				<h4>Resources</h4>
+				<ul class="footer-links">
+					<li><a href="#documentation">API Documentation</a></li>
+					<li><a href="#integration">Integration Guide</a></li>
+					<li><a href="#security">Security Policy</a></li>
+					<li><a href="#privacy">Privacy Policy</a></li>
+				</ul>
+			</div>
+			<div class="footer-section animate-card">
+				<h4>Contact</h4>
+				<div class="contact-info">
+					<p><strong>Email:</strong> support@jharkhand-education.gov.in</p>
+					<p><strong>Phone:</strong> +91-XXX-XXXX-XXX</p>
+					<p><strong>Address:</strong> Higher Education Department,<br>Jharkhand Secretariat, Ranchi</p>
+				</div>
+				<div class="social-links">
+					<a href="#" class="social-link" title="Twitter">📱</a>
+					<a href="#" class="social-link" title="LinkedIn">💼</a>
+					<a href="#" class="social-link" title="Email">📧</a>
+				</div>
+			</div>
+		</div>
+		<div class="footer-bottom animate-footer">
+			<div class="footer-bottom-content">
+				<p>&copy; 2025 Jharkhand Higher Education Department. All rights reserved.</p>
+				<div class="footer-bottom-links">
+					<a href="#terms">Terms of Service</a>
+					<a href="#privacy">Privacy Policy</a>
+					<a href="#cookies">Cookie Policy</a>
+				</div>
+			</div>
+			<div class="footer-disclaimer">
+				<p><small>This is a demonstration platform. Replace stubs with real integrations (OCR, QR, blockchain, APIs) for production use.</small></p>
+			</div>
+		</div>
+	</div>
+</footer>
+</body>
+</html>
